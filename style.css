@@ -1,0 +1,20 @@
+:root {
+    --mochi: "Mochiy Pop One";
+    --balsamiq: "Balsamiq Sans";
+}
+
+h1 {  
+    font-family: var(--mochi);
+}
+
+h3 {
+    font-family: var(--mochi);
+}
+
+p {
+    font-family: var(--balsamiq);
+}
+
+ul {
+    font-family: var(--balsamiq);
+}
