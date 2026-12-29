@@ -114,7 +114,22 @@
                 </tbody>
             </table>
             <p>Since we know that different transitions in energy yield different colors of light, we can use different semiconductor materials to produce the results we want. Test out what colors of light are produced by each material!</p>
-            <!--interactive thing where you choose elements and see what colors they produce-->
+            <div id="experiment">
+                <div id="experiment-controls">
+                    <p>Choose a semiconductor material to see what color of light it can produce!</p>
+                    <p>*Note: Many of these materials overlap and it's heavily dependent on how your LED is produced.</p>
+                    <label for="material-select">Semiconductor Material:</label>
+                    <select id="material-select">
+                        <option value="violet">Indium Gallium Nitride (InGaN)</option>
+                        <option value="blue">Silicon Carbide (SiC)</option>
+                        <option value="green">Gallium Phosphide (GaP)</option>
+                        <option value="yellow">Aluminum Gallium Indium Phosphide (AlGaInP)</option>
+                        <option value="orange">Gallium Arsenide Phosphide (GaAsP)</option>
+                        <option value="red">Alluminum Gallium Arsenide (AlGaAs)</option>
+                    </select>
+                </div>
+
+            </div>
         </div>
         <div id="rgb-section">
             <h3>What about RGB LEDs?</h3>
