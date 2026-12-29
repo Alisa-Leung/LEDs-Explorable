@@ -60,6 +60,7 @@ table {
     font-family: var(--balsamiq);
     border-collapse: collapse;
     width: 100%;
+    margin-bottom: 10px;
 }
 
 th, td {
@@ -150,10 +151,13 @@ th, td {
 
 #experiment{ 
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 180px;
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 220px);
     align-items: center;
     gap: var(--xl);
-    box-sizing: border-box;
+}
+
+#experiment-info {
+    min-width: 0;
 }
 
 #experiment-controls {
@@ -169,7 +173,7 @@ th, td {
 #experiment-led {
     display: block;
     height: auto;
-    width: 30%;
+    width: 55%;
     max-width: 200px;
     justify-self: center;
     pointer-events: none;
@@ -241,6 +245,9 @@ th, td {
     }
     #experiment {
         grid-template-columns: 1fr;
+    }
+    #experiment-display {
+        grid-template-columns: 1fr 130px;
     }
     #experiment-led {
         width: 130px;
