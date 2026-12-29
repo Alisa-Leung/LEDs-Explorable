@@ -29,6 +29,7 @@
                     <li data-part="cathode">Cathode</li>
                     <li data-part="anode">Anode</li>
                 </ul>
+                <p>Hover on the different names of the parts or over the image below to see what corresponds to what!</p>
             </div>
             <svg viewBox="0 0 1101 2397" preserveAspectRatio="xMidYMid meet" id="what-led">
                 <g transform="matrix(1,0,0,1,-1449.623981,-209.392875)">
@@ -66,20 +67,59 @@
                     <g transform="matrix(0.585198,0,0,0.585198,1209.046795,426.933402)" id="bonding-wire">
                         <path d="M1110.766,562.323C1110.766,479.158 1178.286,411.639 1261.451,411.639C1344.616,411.639 1412.136,479.158 1412.136,562.323L1370.805,562.323C1370.805,501.969 1321.805,452.969 1261.451,452.969C1201.097,452.969 1152.097,501.969 1152.097,562.323L1110.766,562.323Z" style="fill:rgb(167,167,167);"/>
                     </g>
+                    <g transform="matrix(1,0,0,1,-1.318117,0)" id="semiconductor-die">
+                        <rect x="1994.367" y="756.004" width="63.116" height="23.753" style="fill:rgb(255,221,100);"/>
+                    </g>
                 </g>
             </svg>
         </div>
-        
-        <h3>How does it work?</h3>
-        <p>The reflective cavity typically holds a semiconductor material (a material that has an electrical conductivity between a conductor and an insulator) with two layers. One layer is N-type (negative) with extra electrons, and the other is P-type (positive) with fewer electrons, creating "holes" where there aren't electrons.</p>
-        <p>When power is connected to the anode and cathode of the LED, electrons from the N-layer are pushed into the "holes" of the P-layer.</p>
-        <!--some animation or visualization of this happening-->
-        <p>In order to fill these holes, electrons from the N-layer have to move from a high energy state to a lower energy state, so they shed energy in the form of a photon in order to do so. The more energy lost, the shorter the wavelength produced (and vice versa). The chart below shows each color that each wavelength corresponds to!</p>
-        <!--image of chart w/ different wavelengths-->
-        <p>Since we know that different transitions in energy yield different colors of light, we can use different semiconductor materials to produce the results we want. Test out what colors of light are produced by each material!</p>
-        <!--interactive thing where you choose elements and see what colors they produce-->
-        <h3>What about RGB LEDs?</h3>
-        <p></p>
+        <div id="how-section">
+            <h3>How does it work?</h3>
+            <p>The reflective cavity typically holds a semiconductor material (a material that has an electrical conductivity between a conductor and an insulator) with two layers. One layer is N-type (negative) with extra electrons, and the other is P-type (positive) with fewer electrons, creating "holes" where there aren't electrons.</p>
+            <p>When power is connected to the anode and cathode of the LED, electrons from the N-layer are pushed into the "holes" of the P-layer.</p>
+            <!--some animation or visualization of this happening-->
+            <p>In order to fill these holes, electrons from the N-layer have to move from a high energy state to a lower energy state, so they shed energy in the form of a photon in order to do so. The more energy lost, the shorter the wavelength produced (and vice versa). The chart below shows each color that each wavelength corresponds to!</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Wavelength</th>
+                        <th>Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="violet">
+                        <td>Violet</td>
+                        <td>380-450nm</td>
+                    </tr>
+                    <tr id="blue">
+                        <td>Blue</td>
+                        <td>450-495nm</td>
+                    </tr>
+                    <tr id="green">
+                        <td>Green</td>
+                        <td>495-570nm</td>
+                    </tr>
+                    <tr id="yellow">
+                        <td>Yellow</td>
+                        <td>570-590nm</td>
+                    </tr>
+                    <tr id="orange">
+                        <td>Orange</td>
+                        <td>590-620nm</td>
+                    </tr>
+                    <tr id="red">
+                        <td>Red</td>
+                        <td>620-750nm</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Since we know that different transitions in energy yield different colors of light, we can use different semiconductor materials to produce the results we want. Test out what colors of light are produced by each material!</p>
+            <!--interactive thing where you choose elements and see what colors they produce-->
+        </div>
+        <div id="rgb-section">
+            <h3>What about RGB LEDs?</h3>
+            <p>RGB LEDs actually work pretty similarly! Instead of containing just one semiconductor, though, an RGB LED uses 3: one for red, one for green, and one for blue. These 3 work together to create millions of colors. When they're combined, our eyes fuse the overlapping light and we see one color.</p>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>

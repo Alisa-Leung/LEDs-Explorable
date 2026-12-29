@@ -56,6 +56,42 @@ ul {
     font-family: var(--balsamiq);
 }
 
+table {
+    font-family: var(--balsamiq);
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 2px solid var(--brown);
+    padding: 8px;
+    text-align: left;
+}
+
+#red {
+    background-color: #D99A96;
+}
+
+#orange {
+    background-color: #DDAA83;
+}
+
+#yellow {
+    background-color: #E3CB87;
+}
+
+#green {
+    background-color: #A6BE9B;
+}
+
+#blue {
+    background-color: #91B4CE;
+}
+
+#violet {
+    background-color: #B3A0C9;
+}
+
 #what-section{ 
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(120px, 220px);
@@ -72,7 +108,35 @@ ul {
     box-sizing: border-box;
 }
 
-#what-desk {
+#how-section {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cream);
+    padding: var(--xl);
+    border-radius: var(--md);
+    box-shadow: var(--shadow);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+#rgb-section {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cream);
+    padding: var(--xl);
+    border-radius: var(--md);
+    box-shadow: var(--shadow);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+#what-desc {
     min-width: 0;
 }
 
@@ -89,9 +153,11 @@ ul {
 #what-led #post:hover path,
 #what-led #anvil:hover path,
 #what-led #epoxy-case:hover path,
-#what-led #reflective-cavity:hover path
-#what-led #bonding-wire:hover path {
+#what-led #reflective-cavity:hover path,
+#what-led #bonding-wire:hover path,
+#what-led #semiconductor-die:hover rect {
     fill: #96C1C5 !important;
+    cursor: pointer;
 }
 
 #led-parts li {
