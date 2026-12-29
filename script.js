@@ -10,6 +10,11 @@ const modal = document.querySelector("#part-modal");
 const modalTitle = document.querySelector("#modal-title");
 const modalDescription = document.querySelector("#modal-description");
 const closeButton = document.querySelector("#modal-close");
+const redSlider = document.querySelector("#red-slider");
+const greenSlider = document.querySelector("#green-slider");
+const blueSlider = document.querySelector("#blue-slider");
+const ledDome = document.querySelector("#rgb-led-dome path");
+const ledBase = document.querySelector("#rgb-led-base path");
 const ledColors = {
     violet: {
         color: "#B3A0C9",
@@ -119,7 +124,23 @@ document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
         modal.hidden = true;
     }
-})
+});
+
+redSlider.addEventListener("input", updateRGB);
+greenSlider.addEventListener("input", updateRGB);
+blueSlider.addEventListener("input", updateRGB);
+
+document.querySelectorAll("#rgb-presets button").forEach(button => {
+    button.addEventListener("click", () => {
+        const [red, green, blue] = button.dataset.color.split(",");
+        redSlider.value = red;
+        greenSlider.value = green;
+        blueSlider.value = blue;
+        updateRGB();
+    });
+});
+
+updateRGB();
 
 function updateLED() {
     const selected = ledColors[materialSelect.value];
@@ -136,4 +157,20 @@ function openModal(part) {
     modalTitle.textContent = info.title;
     modalDescription.textContent = info.description;
     modal.hidden = false;
+}
+
+function updateRGB() {
+    const red = Number(redSlider.value);
+    const green = Number(greenSlider.value);
+    const blue = Number(blueSlider.value);
+    const color = `rgb(${red}, ${green}, ${blue})`;
+    ledDome.style.fill = color;
+    ledBase.style.fill = color;
+    ledDome.style.boxShadow = `0 0 35px rgba(${red}, ${green}, ${blue}, 0.6)`;
+    document.querySelector("#red-value").textContent = red;
+    document.querySelector("#green-value").textContent = green;
+    document.querySelector("#blue-value").textContent = blue;
+    document.querySelector("#rgb-value").textContent = `RGB(${red}, ${green}, ${blue})`;
+    const hex = [red, green, blue].map(value => value.toString(16).padStart(2, "0")).join("").toUpperCase();
+    document.querySelector("#hex-value").textContent = `#${hex}`;
 }

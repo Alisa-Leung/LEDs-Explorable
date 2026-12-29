@@ -280,6 +280,83 @@ th, td {
     cursor: pointer;
 }
 
+#rgb-playground {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--xl);
+    align-items: center;
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+#rgb-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+#rgb-led {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 150px;
+}
+
+#rgb-values {
+    text-align: center;
+    color: var(--brown);
+}
+
+#rgb-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rgb-slider label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-family: var(--balsamiq);
+}
+
+.rgb-slider input {
+    width: 100%;
+    cursor: pointer;
+    accent-color: var(--teal);
+}
+
+#rgb-presets {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#rgb-presets p {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+#rgb-presets button {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 13px;
+    color: var(--brown);
+    cursor: pointer;
+    font-family: var(--balsamiq);
+    transition: 0.2s ease;
+}
+
+#rgb-presets button:hover {
+    filter: brightness(0.92);
+    transform: translateY(-2px);
+}
+
 @media (max-width: 650px) {
     #what-section {
         grid-template-columns: 1fr;
@@ -301,5 +378,8 @@ th, td {
     }
     #experiment-led {
         width: 130px;
+    }
+    #rgb-playground {
+        grid-template-columns: 1fr;
     }
 }
