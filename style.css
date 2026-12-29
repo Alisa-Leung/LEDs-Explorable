@@ -230,6 +230,13 @@ th, td {
     fill: #96C1C5 !important;
 }
 
+#semiconductor {
+    width: 75%;
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 @media (max-width: 650px) {
     #what-section {
         grid-template-columns: 1fr;
