@@ -6,6 +6,10 @@ const description = document.querySelector("#material-description");
 const semiconductorDie = experimentLed.querySelector("#semiconductor-die rect");
 const epoxyDome = experimentLed.querySelector("#epoxy-dome path");
 const epoxyBase = experimentLed.querySelector("#epoxy-base path");
+const modal = document.querySelector("#part-modal");
+const modalTitle = document.querySelector("#modal-title");
+const modalDescription = document.querySelector("#modal-description");
+const closeButton = document.querySelector("#modal-close");
 const ledColors = {
     violet: {
         color: "#B3A0C9",
@@ -38,7 +42,40 @@ const ledColors = {
         description: "Red light!"
     },
 }
-
+const ledParts = {
+    "epoxy-case": {
+        title: "Epoxy Case/Lens",
+        description: "The transparent outer casing protects the internal components and helps direct the light outward."
+    },
+    "bonding-wire": {
+        title: "Bonding Wire",
+        description: "The bonding wire connects the semiconductor die to the anode, allowing for electrical current to flow through."
+    },
+    "reflective-cavity": {
+        title: "Reflective Cavity",
+        description: "The reflective cavity helps direct light produced by the semiconductor outward through the LED lens."
+    },
+    "anvil": {
+        title: "Anvil",
+        description: "The anvil supports the semiconductor die and acts as part of the LED's electrical connection."
+    },
+    "post": {
+        title: "Post",
+        description: "The post provides an electrical connection to the LED's internal components."
+    },
+    "semiconductor-die": {
+        title: "Semiconductor Die",
+        description: "This is where the light is generated! Electrons release energy as photons when they transition to lower energy states."
+    },
+    "cathode": {
+        title: "Cathode",
+        description: "The cathode is the negative terminal of the LED."
+    },
+    "anode": {
+        title: "Anode",
+        description: "The anode is the positive terminal of the LED."
+    },
+}
 
 parts.forEach(part => {
     const id = part.dataset.part;
@@ -61,6 +98,29 @@ parts.forEach(part => {
 materialSelect.addEventListener("change", updateLED);
 updateLED();
 
+document.querySelector("#what-led").addEventListener("click", (event) => {
+    const partElement = event.target.closest("[id]");
+    if (partElement && ledParts[partElement.id]) {
+        openModal(partElement.id);
+    }
+});
+
+closeButton.addEventListener("click", () => {
+    modal.hidden = true;
+});
+
+modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        modal.hidden = true;
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        modal.hidden = true;
+    }
+})
+
 function updateLED() {
     const selected = ledColors[materialSelect.value];
     if (!selected) return;
@@ -68,4 +128,12 @@ function updateLED() {
     epoxyDome.style.fill = selected.color;
     epoxyBase.style.fill = selected.color;
     description.textContent = `${selected.description} Wavelength: ${selected.wavelength}`;
+}
+
+function openModal(part) {
+    const info = ledParts[part];
+    if (!info) return;
+    modalTitle.textContent = info.title;
+    modalDescription.textContent = info.description;
+    modal.hidden = false;
 }

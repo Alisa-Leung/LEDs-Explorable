@@ -34,7 +34,7 @@ header {
     background-color: var(--cream);
     margin-bottom: 10px;
     border-radius: var(--md);
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 10px var(--shadow);
     max-width: 900px;
     margin-left: auto;
     margin-right: auto;
@@ -102,7 +102,7 @@ th, td {
     margin-bottom: 10px;
     border-radius: var(--md);
     padding: var(--xl);
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 10px var(--shadow);
     max-width: 900px;
     margin-left: auto;
     margin-right: auto;
@@ -115,7 +115,7 @@ th, td {
     background-color: var(--cream);
     padding: var(--xl);
     border-radius: var(--md);
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 10px var(--shadow);
     max-width: 900px;
     margin-left: auto;
     margin-right: auto;
@@ -129,7 +129,7 @@ th, td {
     background-color: var(--cream);
     padding: var(--xl);
     border-radius: var(--md);
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 10px var(--shadow);
     max-width: 900px;
     margin-left: auto;
     margin-right: auto;
@@ -235,6 +235,49 @@ th, td {
     height: auto;
     margin-left: auto;
     margin-right: auto;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-content {
+    position: relative;
+    background: var(--cream);
+    color: var(--brown);
+    padding: 30px;
+    border-radius: 20px;
+    width: min(400px, 100%);
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+#modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    color: var(--brown);
+    cursor: pointer;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+}
+
+#what-led [id] {
+    cursor: pointer;
 }
 
 @media (max-width: 650px) {
