@@ -1,10 +1,47 @@
 :root {
     --mochi: "Mochiy Pop One";
     --balsamiq: "Balsamiq Sans";
+    --cream: #FFF0DE;
+    --teal: #96C1C5;
+    --brown: #483432;
+    --shadow: rgba(0, 0, 0, 0.15);
+    --sm: 4px;
+    --md: 8px;
+    --lg: 16px;
+    --xl: 32px;
+}
+
+* {
+    color: var(--brown);
+}
+
+body {
+    background-color: var(--teal);
+    margin: 40px;
+    border-radius: var(--md);
 }
 
 h1 {  
     font-family: var(--mochi);
+    display: flex;
+    justify-content: center;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: var(--cream);
+    margin-bottom: 10px;
+    border-radius: var(--md);
+    box-shadow: var(--shadow);
+    width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+header p {
+    text-align: center;
 }
 
 h3 {
@@ -17,4 +54,43 @@ p {
 
 ul {
     font-family: var(--balsamiq);
+}
+
+#what-section{ 
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 220px);
+    align-items: center;
+    gap: var(--xl);
+    background-color: var(--cream);
+    margin-bottom: 10px;
+    border-radius: var(--md);
+    padding: var(--xl);
+    box-shadow: var(--shadow);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+#what-desk {
+    min-width: 0;
+}
+
+#what-led {
+    display: block;
+    height: auto;
+    width: 60%;
+    max-width: 200px;
+    justify-self: center;
+}
+
+@media (max-width: 650px) {
+    #what-section {
+        grid-template-columns: 1fr;
+    }
+    #what-led {
+        width: 150px;
+        height: auto;
+        max-width: 100%;
+    }
 }
