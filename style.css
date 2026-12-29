@@ -148,6 +148,57 @@ th, td {
     justify-self: center;
 }
 
+#experiment{ 
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    align-items: center;
+    gap: var(--xl);
+    box-sizing: border-box;
+}
+
+#experiment-controls {
+    min-width: 0;
+}
+
+#experiment-controls label {
+    display: block;
+    font-family: var(--balsamiq);
+    margin-bottom: var(--md);
+}
+
+#experiment-led {
+    display: block;
+    height: auto;
+    width: 30%;
+    max-width: 200px;
+    justify-self: center;
+    pointer-events: none;
+}
+
+#material-select {
+    font-family: var(--balsamiq);
+    color: var(--brown);
+    border: none;
+    background-color: var(--teal);
+    border-radius: var(--md);
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+}
+
+#material-description {
+    margin-top: var(--lg);
+}
+
+#experiment-led #semiconductor-die rect {
+    transition: fill 0.3s ease;
+}
+
+#experiment-led g #epoxy-dome path,
+#experiment-led g #epoxy-base path {
+    transition: fill 0.3s ease;
+}
+
 #what-led #anode:hover path,
 #what-led #cathode:hover path,
 #what-led #post:hover path,
@@ -187,5 +238,11 @@ th, td {
     header {
         padding-left: var(--xl);
         padding-right: var(--xl);
+    }
+    #experiment {
+        grid-template-columns: 1fr;
+    }
+    #experiment-led {
+        width: 130px;
     }
 }
